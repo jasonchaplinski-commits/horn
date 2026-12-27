@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sound the horn</title>
+<meta name="claude:search" content="A loud game day horn soundboard for football fans. Two giant buttons blow a deep Viking-style war horn and a rising, swelling touchdown horn; tap for a blast or hold to keep it blowing. Purple and gold, with quick buttons for kickoff, touchdown, field goal and win, plus a loudness setting.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e0c3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1e0c3a;--gold:#ffc62f;--violet:#6b35b5;--soft:#d9cdeb;--panel:#37205c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:600 17px/1.35 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1000px;min-height:100svh;margin:auto;padding:20px 16px 24px;display:flex;flex-direction:column;gap:14px}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:38px;text-transform:uppercase}
+#stop{min-height:48px;padding:0 20px;border-radius:24px;background:#fff;color:var(--bg)}
+#stop:disabled{background:var(--panel);color:var(--soft);cursor:default}
+.horns{flex:1;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.horn{min-height:228px;border-radius:28px;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:left;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.horn svg{width:100%;flex:1;min-height:90px;max-height:240px;pointer-events:none}
+.horn .big{display:block;font-size:46px;text-transform:uppercase}
+#war{background:var(--gold);color:var(--bg)}#td{background:var(--violet)}
+.horn.on{box-shadow:0 0 0 6px #fff}.horn.on svg{animation:shake .09s linear infinite alternate}
+@keyframes shake{from{transform:translate(-3px,1px) rotate(-.8deg)}to{transform:translate(3px,-1px) rotate(.8deg)}}
+</style>
+<header><h1>Sound the horn</h1><button id="stop" type="button" disabled>Stop</button></header>
+<style>
+#install{display:flex;align-items:center;gap:14px;background:#fff;color:var(--bg);border-radius:20px;padding:12px 12px 12px 18px}
+#install[hidden]{display:none}
+#install p{margin:0;flex:1}
+#install button{min-height:52px;padding:0 22px;border-radius:16px;background:var(--violet);color:#fff;font-size:19px;flex:none}
+</style>
+<section id="install" hidden aria-live="polite"><p id="install-text">Put the horn on your home screen</p><button id="install-go" type="button">Install app</button></section>
+<div class="horns">
+<button class="horn" id="war" type="button"><svg aria-hidden="true" viewBox="0 0 300 136" fill="none"><path d="M18 22C40 104 128 142 214 96L250 122C274 100 284 62 274 20L232 40C174 86 86 78 34 14Z" fill="#1e0c3a"/><path d="M74 58L62 88M150 77V112" stroke="#ffc62f" stroke-width="9"/><path d="M12 10L38 18" stroke="#1e0c3a" stroke-width="13" stroke-linecap="round"/><ellipse cx="263" cy="71" rx="13" ry="50" transform="rotate(12 263 71)" fill="#6b4a9e"/></svg><span><span class="big">War horn</span>Long, deep call</span></button>
+<button class="horn" id="td" type="button"><svg aria-hidden="true" viewBox="0 0 300 136" fill="none"><path d="M16 26H92C142 26 170 20 206 4V74C170 58 142 52 92 52H16Z" fill="#fff"/><path d="M16 82H70C112 82 138 78 168 66V130C138 116 112 110 70 110H16Z" fill="#ffc62f"/><rect x="6" y="18" width="22" height="100" rx="8" fill="#1e0c3a"/><path d="M228 20C240 32 240 48 228 60M250 8C270 28 270 54 250 74M192 82C202 92 202 106 192 116M214 72C232 88 232 110 214 126" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><span><span class="big">Touchdown horn</span>Jumps up, then swells</span></button>
+</div>
+<style>
+.hint{margin:0;color:var(--soft);font-weight:500}
+h2{font-size:26px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:520px){.row{grid-template-columns:1fr 1fr}}
+.row button{min-height:56px;border-radius:16px;background:var(--panel);touch-action:manipulation}
+.row button:active{background:var(--violet)}
+fieldset{border:0;margin:0;padding:0}legend{padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-radius:16px;padding:4px}
+.seg label{position:relative;display:grid;place-items:center;min-height:48px;border-radius:12px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--gold);color:var(--bg)}
+.seg label:has(:focus-visible){outline:4px solid #fff}
+</style>
+<p class="hint">Tap for a blast. Hold to keep it blowing.</p>
+<section><h2>Big moments</h2><div class="row" id="moments"></div></section>
+<fieldset><legend><h2>Loudness</h2></legend><div class="seg">
+<label><input type="radio" name="loud" id="l1" value="1">Loud</label>
+<label><input type="radio" name="loud" id="l2" value="2">Louder</label>
+<label><input type="radio" name="loud" id="l3" value="3" checked>Loudest</label></div></fieldset>
+<p class="hint">Turn your phone’s volume all the way up. For a room-shaker, connect to a stereo or Bluetooth speaker first. Keep the speaker away from ears.</p>
+</main>
+<script>
+{
+// ---- Sound engine: every horn is generated here, no recordings ----
+const LEVELS = {1:[.8,.55], 2:[1.2,.8], 3:[1.9,.93]}; // [war drive, war output]
+const CLEAN = {1:.6, 2:.95, 3:.97}; // touchdown horn output
+const PUSH = {1:.12, 2:.12, 3:.5}; // touchdown horn grit: more sounds louder, less is closer to the clip
+
+function makeRig(ctx, level) {
+  const input = ctx.createGain(), drive = ctx.createGain(), shape = ctx.createWaveShaper(),
+        low = ctx.createBiquadFilter(), out = ctx.createGain(), echo = ctx.createConvolver(), wet = ctx.createGain();
+  const curve = new Float32Array(2049);
+  for (let i = 0; i < 2049; i++) curve[i] = Math.tanh((i / 1024 - 1) * 3);
+  shape.curve = curve; shape.oversample = '4x';
+  low.type = 'highpass'; low.frequency.value = 55;
+  const n = Math.floor(ctx.sampleRate * 1.8), ir = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-4 * i / n); }
+  echo.buffer = ir; wet.gain.value = .35;
+  input.connect(drive); input.connect(echo); echo.connect(wet); wet.connect(drive);
+  drive.connect(low); low.connect(shape); shape.connect(out); out.connect(ctx.destination);
+  const clean = ctx.createGain(); // the touchdown horn is a pure tone, so it skips the drive
+  clean.connect(ctx.destination);
+  const rig = {ctx, input, clean, curve, set(l) { rig.level = l; clean.gain.value = CLEAN[l]; drive.gain.value = LEVELS[l][0]; out.gain.value = LEVELS[l][1]; }};
+  rig.set(level);
+  return rig;
+}
+
+// Starts a horn at time t and returns it still blowing; end(t) lets it fade, kill() cuts it now.
+function blow(rig, kind, t) {
+  if (kind === 'td') return blowTd(rig, t);
+  const {ctx} = rig, war = kind === 'war', env = ctx.createGain(), rel = ctx.createGain(), cut = ctx.createGain(),
+        tone = ctx.createBiquadFilter(), src = [];
+  tone.type = 'lowpass'; tone.Q.value = war ? 1.5 : .8;
+  tone.connect(env); env.connect(rel); rel.connect(cut); cut.connect(rig.input);
+  env.gain.setValueAtTime(0, t);
+  if (war) {
+    env.gain.linearRampToValueAtTime(.5, t + .18); env.gain.linearRampToValueAtTime(.9, t + .8);
+    tone.frequency.setValueAtTime(260, t); tone.frequency.exponentialRampToValueAtTime(1500, t + .9);
+  } else {
+    env.gain.linearRampToValueAtTime(.9, t + .03);
+    tone.frequency.setValueAtTime(1200, t); tone.frequency.exponentialRampToValueAtTime(4200, t + .06);
+  }
+  const wob = ctx.createOscillator(), depth = ctx.createGain();
+  wob.frequency.value = war ? 4.6 : 6.5; depth.gain.value = war ? 9 : 4; // cents
+  wob.connect(depth); wob.start(t); src.push(wob);
+  const notes = war ? [[98,.3,-7],[98,.3,6],[196,.2,-4],[147,.1,3],[294,.08,0]]
+                    : [[233,.2,-6],[277,.2,5],[349,.2,-3],[466,.16,4],[116.5,.2,0]];
+  for (const [f, g, det] of notes) {
+    const o = ctx.createOscillator(), a = ctx.createGain();
+    o.type = 'sawtooth'; o.detune.value = det; a.gain.value = g;
+    o.frequency.setValueAtTime(f * (war ? .84 : .95), t);
+    o.frequency.exponentialRampToValueAtTime(f, t + (war ? .4 : .05));
+    depth.connect(o.detune); o.connect(a); a.connect(tone); o.start(t); src.push(o);
+  }
+  const nb = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), nd = nb.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const air = ctx.createBufferSource(), ag = ctx.createGain();
+  air.buffer = nb; air.loop = true; ag.gain.value = war ? .05 : .07;
+  air.connect(ag); ag.connect(tone); air.start(t); src.push(air);
+  const halt = at => src.forEach(s => s.stop(at));
+  return {
+    end(at) { rel.gain.setTargetAtTime(0, at, war ? .14 : .035); halt(at + 1.2); },
+    kill() { const n = ctx.currentTime; cut.gain.setTargetAtTime(0, n, .02); halt(n + .2); }
+  };
+}
+
+// Touchdown horn. SHAPE is how strong each overtone of the reference clip is, every 0.02 s (1000 = full):
+// a quiet low note (244 Hz), a jump to 391 Hz, then two horns beating against each other ("wah-wah").
+const DEEP = 1; // pitch: 1 matches the clip, lower is deeper
+const SHAPE = [
+  [43,85,64,35,62,81,84,81,85,96,130,157,313,500,614,706,709,654,609,545,530,541,499,332,238,233,283,368,467,573,659,688,736,809,862,885,877,837,801,714,583,448,334,234,159,152,231,338,468,599,706,779,820,874,904,896,877,851,811,741,664,549,439,321,180,140,341,524,657,778,869,941,989,985,953,942,888,827,742,630,475,294,114,78,179,280,362,391,365,341,311,267,211,177,161,153,150,151,140,109,80,68,69,76,82,80,68,44,18,21,38,48,50,44,30,13,2],
+  [17,46,62,22,40,44,32,27,37,10,35,20,7,16,24,27,43,63,74,72,62,49,30,12,23,43,56,68,75,75,71,61,47,37,28,28,41,55,72,78,74,68,58,43,27,10,21,41,60,76,83,84,78,65,42,18,15,40,68,96,110,115,105,85,55,16,52,75,94,101,96,88,79,63,43,19,27,53,72,86,91,83,52,25,28,49,62,65,57,45,30,19,13,11,13,15,14,11,12,15,17,14,10,8,8,6,4,2,3,8,9,6,4,4,6,5,1],
+  [4,8,19,1,26,32,30,23,11,2,4,4,6,6,14,22,18,6,12,23,27,24,16,5,9,20,28,29,28,22,13,17,27,37,44,43,35,18,8,25,39,42,39,28,13,7,24,36,40,38,29,18,15,27,40,48,46,36,20,9,17,29,38,38,25,5,25,33,37,33,21,10,15,24,31,36,28,15,7,10,18,20,9,4,5,5,7,8,7,5,4,3,2,2,2,2,2,2,2,2,2,2,1,2,3,2,2,3,2,2,3,2,1,0,0,1,0],
+  [1,2,3,0,9,9,7,5,4,1,3,1,1,3,4,3,4,5,4,6,7,8,5,2,2,6,7,7,5,5,7,9,8,7,2,4,8,11,11,7,4,8,10,10,5,2,7,10,10,7,4,9,13,16,12,5,3,9,13,11,7,5,9,11,7,1,10,12,11,6,5,11,17,15,10,4,8,13,11,6,4,8,4,1,2,3,3,2,1,0,1,1,2,1,1,1,1,1,1,1,1,0,0,1,1,1,0,1,1,0,0,0,0,0,0,1,1],
+  [0,1,2,0,5,3,3,6,4,1,1,0,0,1,1,1,1,2,3,2,1,1,1,1,0,1,2,2,1,1,2,2,1,1,1,1,1,2,5,4,2,2,2,2,1,1,1,2,1,1,2,3,3,2,2,1,1,2,3,4,2,1,1,1,1,1,1,1,1,2,2,1,2,1,1,1,2,2,2,2,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]
+];
+const LOOP = [54, 72]; // two swell peaks: holding the button repeats the stretch between them
+function blowTd(rig, t) {
+  const {ctx} = rig, env = ctx.createGain(), push = ctx.createGain(), grit = ctx.createWaveShaper(), out = ctx.createGain(),
+        cut = ctx.createGain(), g = PUSH[rig.level], src = [], tones = [], fades = [];
+  push.gain.value = g; grit.curve = rig.curve; grit.oversample = '4x'; out.gain.value = .97 / Math.tanh(3 * g);
+  env.connect(push); push.connect(grit); grit.connect(out); out.connect(cut); cut.connect(rig.clean);
+  fades.push(env.gain);
+  const when = i => t + (i + 1) * .02, [from, to] = LOOP;
+  SHAPE.forEach((row, n) => {
+    const k = n + 1, o = ctx.createOscillator(), a = ctx.createGain(), f = o.frequency, hz = v => v * k * DEEP;
+    f.setValueAtTime(hz(244), t); f.setValueAtTime(hz(244), t + .17);
+    f.exponentialRampToValueAtTime(hz(396), t + .26); f.linearRampToValueAtTime(hz(390.5), t + .36);
+    a.gain.value = 0; a.gain.setValueAtTime(0, t);
+    for (let i = 0; i <= to; i++) a.gain.linearRampToValueAtTime(row[i] / 1000, when(i));
+    for (let r = 0; r < 120; r++) for (let i = from + 1; i <= to; i++) a.gain.linearRampToValueAtTime(row[i] / 1000, when(i + (r + 1) * (to - from)));
+    o.connect(a); a.connect(env); o.start(t); src.push(o); tones.push([f, a.gain, row, k]);
+  });
+  const halt = at => src.forEach(s => s.stop(at));
+  return {
+    end(at) {
+      if (Math.abs(at - t - TAP) < .001) { // a tap: finish with the clip's own fade-out
+        for (const [f, a, row, k] of tones) {
+          a.cancelScheduledValues(when(to) + .01);
+          for (let i = to + 1; i < row.length; i++) a.linearRampToValueAtTime(row[i] / 1000, when(i));
+          a.linearRampToValueAtTime(0, when(row.length + 1));
+          f.setTargetAtTime(386.5 * k * DEEP, t + 1.62, .05);
+        }
+      } else {
+        fades.forEach(p => p.setTargetAtTime(0, at, .17));
+        if (at > t + .4) tones.forEach(([f, , , k]) => f.setTargetAtTime(386.5 * k * DEEP, at, .05));
+      }
+      halt(at + 1.5);
+    },
+    kill() { const n = ctx.currentTime; cut.gain.setTargetAtTime(0, n, .02); halt(n + .2); }
+  };
+}
+
+const TAP = 1.9; // length of one full touchdown call
+const PLAYS = { // [horn, start, length] in seconds
+  war: [['war',0,3.8]],
+  td: [['td',0,TAP]],
+  kickoff: [['war',0,2.2],['war',2.7,4.6]],
+  touchdown: [['td',0,TAP],['td',2.5,TAP],['war',5,4.2]],
+  fieldgoal: [['td',0,TAP]],
+  win: [['war',0,3.4],['td',4.1,TAP],['td',6.6,TAP],['war',9.1,4.6]]
+};
+window.hornKit = {makeRig, blow, PLAYS};
+
+// ---- Buttons ----
+const $ = id => document.getElementById(id);
+let rig, live = [], timers = [], held = null, level = 3;
+try { level = +localStorage.getItem('horn-loud') || 3; } catch {}
+if (!LEVELS[level]) level = 3;
+$('l' + level).checked = true;
+
+const wake = () => {
+  if (!rig) rig = makeRig(new (window.AudioContext || window.webkitAudioContext)(), level);
+  if (rig.ctx.state !== 'running') rig.ctx.resume().catch(() => {});
+  return rig.ctx.currentTime + .01;
+};
+const light = (kind, on) => $(kind).classList.toggle('on', on);
+function stopAll() {
+  live.forEach(v => v.kill()); live = []; timers.forEach(clearTimeout); timers = []; held = null;
+  light('war', false); light('td', false); $('stop').disabled = true;
+}
+function schedule(list, t0, first) { // first: a horn already blowing that plays the opening note
+  let total = 0;
+  list.forEach(([kind, at, len], i) => {
+    const v = i === 0 && first ? first : blow(rig, kind, t0 + at);
+    v.end(t0 + at + len);
+    if (v !== first) live.push(v);
+    const lag = t0 - rig.ctx.currentTime;
+    timers.push(setTimeout(light, Math.max(0, (lag + at) * 1000), kind, true),
+                setTimeout(light, Math.max(0, (lag + at + len) * 1000), kind, false));
+    total = Math.max(total, lag + at + len);
+  });
+  $('stop').disabled = false;
+  timers.push(setTimeout(() => { live = []; $('stop').disabled = true; }, total * 1000 + 400));
+}
+const play = name => { stopAll(); const t = wake(); schedule(PLAYS[name], t); };
+
+for (const kind of ['war', 'td']) {
+  const b = $(kind);
+  b.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    stopAll();
+    const t = wake(), v = blow(rig, kind, t);
+    live.push(v); held = {kind, v, t, at: performance.now()};
+    light(kind, true); $('stop').disabled = false;
+    try { b.setPointerCapture(e.pointerId); } catch {}
+  });
+  b.addEventListener('pointerup', () => {
+    if (!held || held.kind !== kind) return;
+    const h = held; held = null;
+    // A quick tap, or the very first touch before the phone allows sound, plays the full call.
+    if (performance.now() - h.at < 300 || rig.ctx.state !== 'running') { wake(); return schedule(PLAYS[kind], h.t, h.v); }
+    h.v.end(rig.ctx.currentTime); light(kind, false);
+    timers.push(setTimeout(() => { live = []; $('stop').disabled = true; }, 500));
+  });
+  b.addEventListener('pointercancel', () => held && stopAll());
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('click', e => { if (e.detail === 0) play(kind); }); // keyboard and screen readers
+}
+$('moments').innerHTML = [['kickoff','Kickoff'],['touchdown','Touchdown'],['fieldgoal','Field goal'],['win','Win']]
+  .map(([id, name]) => `<button type="button" id="m-${id}">${name}</button>`).join('');
+for (const b of $('moments').children) b.addEventListener('click', () => play(b.id.slice(2)));
+$('stop').addEventListener('click', stopAll);
+document.querySelectorAll('[name=loud]').forEach(r => r.addEventListener('change', () => {
+  level = +r.value; if (rig) rig.set(level);
+  try { localStorage.setItem('horn-loud', level); } catch {}
+}));
+// ---- Install button: shows on the web page, hides once it is running as an app ----
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let ask = null;
+$('install').hidden = !!installed;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+addEventListener('appinstalled', () => { $('install').hidden = true; });
+$('install-go').addEventListener('click', async () => {
+  if (ask) {
+    ask.prompt();
+    const {outcome} = await ask.userChoice; ask = null;
+    if (outcome === 'accepted') $('install-text').textContent = 'Installing. Look for the horn on your home screen.';
+    return;
+  }
+  $('install-text').textContent = /iPhone|iPad/.test(navigator.userAgent)
+    ? 'Tap the Share button, then Add to Home Screen.'
+    : 'Open your browser menu, then tap Add to Home screen or Install app.';
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
+}
+</script></body></html>
