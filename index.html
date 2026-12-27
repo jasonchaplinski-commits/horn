@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Sound the horn</title>
 <meta name="claude:search" content="A loud game day horn soundboard for football fans. Two giant buttons blow a deep Viking-style war horn and a rising, swelling touchdown horn; tap for a blast or hold to keep it blowing. Purple and gold, with quick buttons for kickoff, touchdown, field goal and win, plus a loudness setting.">
-<meta name="version" content="2026-12-27.035741">
+<meta name="version" content="2026-12-27.050802">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e0c3a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -286,13 +286,28 @@ function makeCheer() {
 let crowdParts = null;
 const getParts = () => crowdParts ||= {skol: [makeSkol(), makeSkol(), makeSkol()], clap: [makeClap(), makeClap()], cheer: [makeCheer()]};
 
+function hit(stage, t, {from, to, gain, fade, slide = .07, type = 'sine'}) {
+  const {ctx, bus, hall} = stage, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + slide);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .004); g.gain.setTargetAtTime(0, t + .03, fade);
+  o.connect(g); g.connect(bus); g.connect(hall); o.start(t); o.stop(t + fade * 7 + .1);
+}
+function noise(stage, t, {type = 'lowpass', from, to, gain, rise = .003, fade, q = .7, wobble = 0}) {
+  const {ctx, bus, hall} = stage, len = rise + fade * 6 + .05, n = Math.ceil(ctx.sampleRate * len), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+  let roll = 1, aim = 1;
+  for (let i = 0; i < n; i++) { if (wobble && i % 1800 === 0) aim = rnd(1 - wobble, 1); roll += (aim - roll) * .0012; d[i] = (Math.random() * 2 - 1) * roll; }
+  const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  s.buffer = b; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + rise + fade * 2);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + rise); g.gain.setTargetAtTime(0, t + rise, fade);
+  s.connect(f); f.connect(g); g.connect(bus); g.connect(hall); s.start(t);
+}
 function chantStage(rig) { // everything in the chant plays through here
   const {ctx} = rig, bus = ctx.createGain(), sh = ctx.createWaveShaper(), out = ctx.createGain(), bufs = {};
   bus.gain.value = .5; sh.curve = rig.curve; sh.oversample = '4x'; bus.connect(sh); sh.connect(out); out.connect(rig.clean);
   const hall = ctx.createConvolver(), wet = ctx.createGain(), ir = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 1.5), ctx.sampleRate);
   for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-5 * i / d.length) * (i < 400 ? 0 : 1); }
   hall.buffer = ir; wet.gain.value = .3; hall.connect(wet); wet.connect(bus);
-  const stage = {ctx, bus, out,
+  const stage = {ctx, bus, out, hall,
     sound(name, t, gain, rate = 1, cutAt) {
       const list = getParts()[name], i = Math.floor(Math.random() * list.length), key = name + i;
       if (!bufs[key]) { bufs[key] = ctx.createBuffer(1, list[i].length, SR); bufs[key].copyToChannel(list[i], 0); }
@@ -300,14 +315,13 @@ function chantStage(rig) { // everything in the chant plays through here
       if (cutAt) { g.gain.setValueAtTime(gain, cutAt); g.gain.setTargetAtTime(0, cutAt, .06); }
       s.connect(g); g.connect(bus); g.connect(hall); s.start(Math.max(0, t));
     },
-    drum(t, hard) { // big low skin plus a mid "thud" that small speakers can play
-      for (const [from, to, v, fade] of [[105, 54, .95, .2], [210, 118, .62, .12], [420, 250, .42, .06]]) {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + .07);
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * hard, t + .004); g.gain.setTargetAtTime(0, t + .02, fade);
-        o.connect(g); g.connect(bus); g.connect(hall); o.start(t); o.stop(t + 1.3);
+    drum(t, hard) { // twelve war drummers hitting together, a hair apart
+      for (let i = 0; i < 12; i++) {
+        const at = t + (i ? rnd(0, .045) : 0), k = rnd(.82, 1.25), g = hard * (i ? .34 : .7);
+        hit(stage, at, {from: 140 * k, to: 58 * k, gain: g, fade: .22, slide: .08});
+        hit(stage, at, {from: 330 * k, to: 150 * k, gain: g * .8, fade: .1});
+        noise(stage, at, {from: 3200 * k, to: 320, gain: g * .7, fade: .025});
       }
-      stage.sound('clap', t - .06, .1, .45);
     }};
   return stage;
 }
