@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Sound the horn</title>
 <meta name="claude:search" content="A loud game day horn soundboard for football fans. Two giant buttons blow a deep Viking-style war horn and a rising, swelling touchdown horn; tap for a blast or hold to keep it blowing. Purple and gold, with quick buttons for kickoff, touchdown, field goal and win, plus a loudness setting.">
+<meta name="version" content="2026-12-27.025802">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e0c3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@500;600&display=swap" crossorigin>
 <style>
 :root{color-scheme:dark;--bg:#1e0c3a;--gold:#ffc62f;--violet:#6b35b5;--soft:#d9cdeb;--panel:#37205c}
 *{box-sizing:border-box;min-width:0}
@@ -21,10 +22,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-size:38px;text-transform:uppercase}
 #stop{min-height:48px;padding:0 20px;border-radius:24px;background:#fff;color:var(--bg)}
 #stop:disabled{background:var(--panel);color:var(--soft);cursor:default}
-.horns{flex:1;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.horn{min-height:228px;border-radius:28px;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:left;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.horn svg{width:100%;flex:1;min-height:90px;max-height:240px;pointer-events:none}
-.horn .big{display:block;font-size:46px;text-transform:uppercase}
+.horns{flex:1;display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.horn{min-height:200px;border-radius:24px;padding:16px;font-size:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:left;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.horn svg{width:100%;flex:1;min-height:70px;max-height:200px;pointer-events:none}
+.horn .big{display:block;margin-bottom:4px;font-size:clamp(25px,7.4vw,46px);text-transform:uppercase}
 #war{background:var(--gold);color:var(--bg)}#td{background:var(--violet)}
 .horn.on{box-shadow:0 0 0 6px #fff}.horn.on svg{animation:shake .09s linear infinite alternate}
 @keyframes shake{from{transform:translate(-3px,1px) rotate(-.8deg)}to{transform:translate(3px,-1px) rotate(.8deg)}}
@@ -37,6 +38,12 @@ h1{font-size:38px;text-transform:uppercase}
 #install button{min-height:52px;padding:0 22px;border-radius:16px;background:var(--violet);color:#fff;font-size:19px;flex:none}
 </style>
 <section id="install" hidden aria-live="polite"><p id="install-text">Put the horn on your home screen</p><button id="install-go" type="button">Install app</button></section>
+<style>
+#skol{border-radius:28px;background:#fff;color:var(--bg);padding:16px 0 0;overflow:hidden;touch-action:manipulation}
+#skol .word{display:block;font-size:clamp(96px,31vw,150px);line-height:.88}
+#skol .crowd{display:block;width:100%;height:130px;margin-top:10px}
+</style>
+<button id="skol" type="button"><span class="big word">SKOL!</span>Start the chant<svg class="crowd" aria-hidden="true" viewBox="0 0 350 130" preserveAspectRatio="xMidYMax slice"><g transform="translate(-86 64) scale(0.75)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(0 64) scale(0.75)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(88 64) scale(0.75)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(175 64) scale(0.75)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(262 64) scale(0.75)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(350 64) scale(0.75)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(436 64) scale(0.75)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(-43 82) scale(0.88)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(44 82) scale(0.88)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(131 82) scale(0.88)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(219 82) scale(0.88)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(306 82) scale(0.88)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(393 82) scale(0.88)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g></svg></button>
 <div class="horns">
 <button class="horn" id="war" type="button"><svg aria-hidden="true" viewBox="0 0 300 136" fill="none"><path d="M18 22C40 104 128 142 214 96L250 122C274 100 284 62 274 20L232 40C174 86 86 78 34 14Z" fill="#1e0c3a"/><path d="M74 58L62 88M150 77V112" stroke="#ffc62f" stroke-width="9"/><path d="M12 10L38 18" stroke="#1e0c3a" stroke-width="13" stroke-linecap="round"/><ellipse cx="263" cy="71" rx="13" ry="50" transform="rotate(12 263 71)" fill="#6b4a9e"/></svg><span><span class="big">War horn</span>Long, deep call</span></button>
 <button class="horn" id="td" type="button"><svg aria-hidden="true" viewBox="0 0 300 136" fill="none"><path d="M16 26H92C142 26 170 20 206 4V74C170 58 142 52 92 52H16Z" fill="#fff"/><path d="M16 82H70C112 82 138 78 168 66V130C138 116 112 110 70 110H16Z" fill="#ffc62f"/><rect x="6" y="18" width="22" height="100" rx="8" fill="#1e0c3a"/><path d="M228 20C240 32 240 48 228 60M250 8C270 28 270 54 250 74M192 82C202 92 202 106 192 116M214 72C232 88 232 110 214 126" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><span><span class="big">Touchdown horn</span>Jumps up, then swells</span></button>
@@ -49,7 +56,7 @@ h2{font-size:26px;margin-bottom:8px}
 .row button{min-height:56px;border-radius:16px;background:var(--panel);touch-action:manipulation}
 .row button:active{background:var(--violet)}
 fieldset{border:0;margin:0;padding:0}legend{padding:0}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-radius:16px;padding:4px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--panel);border-radius:16px;padding:4px}
 .seg label{position:relative;display:grid;place-items:center;min-height:48px;border-radius:12px;cursor:pointer}
 .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .seg label:has(:checked){background:var(--gold);color:var(--bg)}
@@ -61,8 +68,28 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0}
 <label><input type="radio" name="loud" id="l1" value="1">Loud</label>
 <label><input type="radio" name="loud" id="l2" value="2">Louder</label>
 <label><input type="radio" name="loud" id="l3" value="3" checked>Loudest</label></div></fieldset>
+<section class="opts"><style>.opts{display:grid;gap:12px}.opts h2{margin:0}.opts legend{font-size:16px;color:var(--soft);margin-bottom:6px}</style><h2>SKOL chant</h2><fieldset><legend>Speed</legend><div class="seg"><label><input type="radio" name="speed" id="speed-build" value="build" checked>Builds up</label><label><input type="radio" name="speed" id="speed-steady" value="steady">Steady</label></div></fieldset><fieldset><legend>Length</legend><div class="seg"><label><input type="radio" name="len" id="len-short" value="short">Short</label><label><input type="radio" name="len" id="len-full" value="full" checked>Stadium</label><label><input type="radio" name="len" id="len-loop" value="loop">Nonstop</label></div></fieldset><fieldset><legend>Voices</legend><div class="seg"><label><input type="radio" name="voices" id="voices-crowd" value="crowd" checked>Crowd</label><label><input type="radio" name="voices" id="voices-drums" value="drums">Drums only</label></div></fieldset><fieldset><legend>Finish with</legend><div class="seg"><label><input type="radio" name="fin" id="fin-horn" value="horn" checked>Horn</label><label><input type="radio" name="fin" id="fin-cheer" value="cheer">Cheering</label><label><input type="radio" name="fin" id="fin-none" value="none">Nothing</label></div></fieldset></section>
 <p class="hint">Turn your phone’s volume all the way up. For a room-shaker, connect to a stereo or Bluetooth speaker first. Keep the speaker away from ears.</p>
 </main>
+<style>
+#show{position:fixed;inset:0;z-index:5;background:var(--gold);color:var(--bg);display:flex;flex-direction:column;gap:14px;padding-top:20px;overflow:hidden;text-align:center}
+#show[hidden]{display:none}
+#show .top{display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:19px}
+#show-stop{min-height:52px;padding:0 26px;border-radius:26px;background:var(--bg);color:#fff}
+#word{font-size:min(43vw,30vh);line-height:.9;transition:transform .12s;transform:scale(.86)}
+#show[data-beat=skol] #word{transform:scale(1)}
+.beats{display:flex;gap:8px;padding:0 20px;width:100%;max-width:560px;margin:auto;margin-block:0}
+.beats span{flex:1;padding:16px 0;border-radius:16px;background:#ffe08a;font-size:26px}.beats span:last-child{flex:1.6}
+#show[data-beat=d1] .beats span:nth-child(1),#show[data-beat=d2] .beats span:nth-child(2),#show[data-beat=skol] .beats span:nth-child(3){background:var(--bg);color:#fff}
+#show p{margin:0;padding:0 20px;font-size:18px}
+#show .crowd{flex:1;width:100%;min-height:120px;margin-top:auto}
+.arms{transition:transform .1s}#show:not([data-beat=skol]) .arms{transform:scaleX(1.45)}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;z-index:9;margin:auto;max-width:420px;padding:14px 18px;border-radius:16px;background:#fff;color:var(--bg);text-align:center}
+#toast[hidden]{display:none}
+</style>
+<div id="show" role="dialog" aria-label="SKOL chant" hidden><div class="top"><span id="round"></span><button id="show-stop" type="button">Stop</button></div>
+<div id="word" class="big">SKOL!</div><div class="beats big" aria-hidden="true"><span>Drum</span><span>Drum</span><span>SKOL!</span></div><p>Arms up on the drums. Clap on SKOL.</p><svg class="crowd" aria-hidden="true" viewBox="0 0 390 290" preserveAspectRatio="xMidYMax slice"><g transform="translate(-97 88) scale(0.95)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(0 88) scale(0.95)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(98 88) scale(0.95)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(195 88) scale(0.95)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(292 88) scale(0.95)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(390 88) scale(0.95)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(487 88) scale(0.95)" fill="#6b35b5" stroke="#6b35b5"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(-48 132) scale(1.2)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(49 132) scale(1.2)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(146 132) scale(1.2)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(244 132) scale(1.2)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(341 132) scale(1.2)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g><g transform="translate(438 132) scale(1.2)" fill="#1e0c3a" stroke="#1e0c3a"><g class="arms"><path d="M-25 44C-36 14-30-18-5-48M25 44C36 14 30-18 5-48" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-9-44L-2-72Q0-76 2-72L9-44Z" stroke-width="4" stroke-linejoin="round"/></g><circle cy="8" r="15" stroke="none"/><path d="M-31 260V48C-31 32-14 28 0 28S31 32 31 48V260Z" stroke="none"/></g></svg></div>
+<div id="toast" role="status" hidden></div>
 <script>
 {
 // ---- Sound engine: every horn is generated here, no recordings ----
@@ -184,7 +211,118 @@ const PLAYS = { // [horn, start, length] in seconds
   fieldgoal: [['td',0,TAP]],
   win: [['war',0,3.4],['td',4.1,TAP],['td',6.6,TAP],['war',9.1,4.6]]
 };
-window.hornKit = {makeRig, blow, PLAYS};
+
+// ---- SKOL chant: drums, claps and a crowd, all made here ----
+const SR = 24000, rnd = (a, b) => a + Math.random() * (b - a);
+// A resonance, like the shape of a mouth. Change .set() while it runs to move between vowels.
+function reson(freq, q) {
+  let b0, a1, a2, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  const f = x => { const y = b0 * (x - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; };
+  f.set = (hz, q) => { const w = 2 * Math.PI * hz / SR, al = Math.sin(w) / (2 * q), n = 1 + al; b0 = al / n; a1 = -2 * Math.cos(w) / n; a2 = (1 - al) / n; };
+  f.set(freq, q);
+  return f;
+}
+const mix = (a, b, k) => a + (b - a) * Math.min(1, Math.max(0, k));
+function toPeak(d, peak) { let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < d.length; i++) d[i] *= peak / m; return d; }
+
+// Forty-eight people shouting "SKOL": s, k, a long "oh", then l. The "oh" starts at 0.22 s.
+function makeSkol() {
+  const out = new Float32Array(SR * 1.35);
+  for (let g = 0; g < 8; g++) {
+    const size = g < 5 ? rnd(.95, 1.06) : rnd(1.1, 1.22), src = new Float32Array(out.length);
+    for (let v = 0; v < 6; v++) {
+      const f0 = (g < 5 ? rnd(135, 235) : rnd(250, 370)), late = rnd(-.035, .045), len = rnd(.5, .72), drop = rnd(.72, .86), wob = rnd(4, 7), amp = rnd(.6, 1);
+      let ph = Math.random();
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SR - .22 - late;
+        if (t < 0 || t > len + .3) continue;
+        const e = Math.min(1, t / .035) * (t < len ? 1 - .25 * t / len : .75 * Math.exp(-(t - len) * 13));
+        ph += f0 * (1.06 - (1.06 - drop) * Math.min(1, t / (len + .2)) + .012 * Math.sin(wob * 6.283 * t)) / SR; ph -= Math.floor(ph);
+        src[i] += amp * e * ((ph < .35 ? Math.sin(ph / .35 * Math.PI) : 0) - .22 + .16 * (Math.random() - .5));
+      }
+    }
+    const f1 = reson(600, 5), f2 = reson(880, 6), f3 = reson(2550, 9), f4 = reson(3350, 9), hiss = reson(5600, 1.4), burst = reson(1700, 2);
+    const sAt = rnd(-.01, .03);
+    for (let i = 0; i < out.length; i++) {
+      const t = i / SR;
+      if (i % 48 === 0) { const l = (t - .72) / .2; f1.set(mix(mix(690, 610, (t - .22) / .3), 430, l) * size, 6); f2.set(mix(mix(1020, 850, (t - .22) / .2), 980, l) * size, 6); }
+      const x = src[i], n = Math.random() * 2 - 1;
+      const s = t > sAt && t < sAt + .14 ? Math.sin((t - sAt) / .14 * Math.PI) : 0, k = t > .185 ? Math.exp(-(t - .185) * 55) : 0;
+      out[i] += f1(x) * .8 + f2(x) * 1.35 + f3(x) * 1.7 + f4(x) * 1.5 + hiss(n * s) * .55 + burst(n * k) * .9;
+    }
+  }
+  return toPeak(out, .9);
+}
+function makeClap() { // about ninety pairs of hands, not quite together
+  const out = new Float32Array(SR * .4);
+  for (let c = 0; c < 90; c++) {
+    const at = Math.floor(SR * Math.max(0, .07 + (Math.random() + Math.random() + Math.random() - 1.5) * .045)), f = reson(rnd(900, 2600), rnd(1.2, 2.5)), a = rnd(.3, 1), d = rnd(90, 190);
+    for (let i = at; i < Math.min(out.length, at + SR * .09); i++) out[i] += a * f((Math.random() * 2 - 1) * Math.exp(-(i - at) / SR * d));
+  }
+  return toPeak(out, .9);
+}
+function makeCheer() {
+  const out = new Float32Array(SR * 5), n = out.length;
+  for (let g = 0; g < 8; g++) {
+    const size = rnd(.92, 1.2), src = new Float32Array(n);
+    for (let v = 0; v < 5; v++) {
+      const f0 = rnd(170, 430), wander = rnd(.3, .9), p0 = rnd(0, 6), amp = rnd(.5, 1); let ph = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR; ph += f0 * (1 + .12 * Math.sin(p0 + wander * 6.283 * t)) / SR; ph -= Math.floor(ph);
+        src[i] += amp * (.55 + .45 * Math.sin(p0 * 3 + t * wander * 9)) * ((ph < .35 ? Math.sin(ph / .35 * Math.PI) : 0) - .22);
+      }
+    }
+    const f1 = reson(560 * size, 2), f2 = reson(980 * size, 4), f3 = reson(2600 * size, 6), air = reson(rnd(500, 1500), .8);
+    for (let i = 0; i < n; i++) {
+      const t = i / SR, e = Math.min(1, t / .35) * Math.min(1, (5 - t) / 2.6);
+      out[i] += e * (f1(src[i]) + .45 * f2(src[i]) + .2 * f3(src[i]) + air(Math.random() * 2 - 1) * .35);
+    }
+  }
+  return toPeak(out, .85);
+}
+let crowdParts = null;
+const getParts = () => crowdParts ||= {skol: [makeSkol(), makeSkol(), makeSkol()], clap: [makeClap(), makeClap()], cheer: [makeCheer()]};
+
+function chantStage(rig) { // everything in the chant plays through here
+  const {ctx} = rig, bus = ctx.createGain(), sh = ctx.createWaveShaper(), out = ctx.createGain(), bufs = {};
+  bus.gain.value = .5; sh.curve = rig.curve; sh.oversample = '4x'; bus.connect(sh); sh.connect(out); out.connect(rig.clean);
+  const hall = ctx.createConvolver(), wet = ctx.createGain(), ir = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 1.5), ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-5 * i / d.length) * (i < 400 ? 0 : 1); }
+  hall.buffer = ir; wet.gain.value = .3; hall.connect(wet); wet.connect(bus);
+  const stage = {ctx, bus, out,
+    sound(name, t, gain, rate = 1, cutAt) {
+      const list = getParts()[name], i = Math.floor(Math.random() * list.length), key = name + i;
+      if (!bufs[key]) { bufs[key] = ctx.createBuffer(1, list[i].length, SR); bufs[key].copyToChannel(list[i], 0); }
+      const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = bufs[key]; s.playbackRate.value = rate; g.gain.value = gain;
+      if (cutAt) { g.gain.setValueAtTime(gain, cutAt); g.gain.setTargetAtTime(0, cutAt, .06); }
+      s.connect(g); g.connect(bus); g.connect(hall); s.start(Math.max(0, t));
+    },
+    drum(t, hard) { // big low skin plus a mid "thud" that small speakers can play
+      for (const [from, to, v, fade] of [[105, 54, .95, .2], [210, 118, .62, .12], [420, 250, .42, .06]]) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + .07);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * hard, t + .004); g.gain.setTargetAtTime(0, t + .02, fade);
+        o.connect(g); g.connect(bus); g.connect(hall); o.start(t); o.stop(t + 1.3);
+      }
+      stage.sound('clap', t - .06, .1, .45);
+    }};
+  return stage;
+}
+// [round length, gap between the two drums, when the crowd yells], timed from the stadium chant
+const BUILD = [[2.92,.54,1.46],[2.38,.56,1.44],[2.12,.56,1.4],[2,.54,1.36],[1.98,.54,1.34],[1.84,.46,1.26],[1.6,.42,1.1],[1.48,.42,1.03],[1.28,.34,.89],[1.1,.3,.76],[1,.26,.68]];
+function chantRound(stage, t, [len, gap, yell], voices) {
+  stage.drum(t, .95); stage.drum(t + gap, .85);
+  if (voices) {
+    const cut = t + yell + Math.max(.42, (len - yell) * .8);
+    stage.sound('skol', t + yell - .22, .8, rnd(.97, 1.03), cut); stage.sound('skol', t + yell - .2, .5, rnd(.94, 1.06), cut);
+    stage.sound('clap', t + yell - .07, .5);
+  }
+}
+const chantRounds = (speed, len) => {
+  const all = speed === 'steady' ? Array(11).fill([2, .5, 1.3]) : BUILD;
+  return len === 'short' ? [0, 3, 5, 7, 9].map(i => all[i]) : all;
+};
+window.hornKit = {makeRig, blow, PLAYS, chantStage, chantRound, chantRounds, getParts};
 
 // ---- Buttons ----
 const $ = id => document.getElementById(id);
@@ -200,6 +338,7 @@ const wake = () => {
 };
 const light = (kind, on) => $(kind).classList.toggle('on', on);
 function stopAll() {
+  endChant();
   live.forEach(v => v.kill()); live = []; timers.forEach(clearTimeout); timers = []; held = null;
   light('war', false); light('td', false); $('stop').disabled = true;
 }
@@ -217,6 +356,60 @@ function schedule(list, t0, first) { // first: a horn already blowing that plays
   $('stop').disabled = false;
   timers.push(setTimeout(() => { live = []; $('stop').disabled = true; }, total * 1000 + 400));
 }
+
+// ---- Running the chant ----
+const pick = name => document.querySelector(`[name=${name}]:checked`).value;
+let chant = null;
+function endChant() {
+  if (!chant) return;
+  const c = chant; chant = null;
+  clearInterval(c.tick); $('show').hidden = true; document.body.style.overflow = '';
+  c.stage.out.gain.setTargetAtTime(0, rig.ctx.currentTime, .03); setTimeout(() => c.stage.out.disconnect(), 400);
+  c.lock?.release?.().catch(() => {});
+  $('skol').focus({preventScroll: true});
+}
+function startChant() {
+  stopAll(); wake();
+  const {ctx} = rig, opt = {speed: pick('speed'), len: pick('len'), voices: pick('voices') === 'crowd', fin: pick('fin')},
+        rounds = chantRounds(opt.speed, opt.len), c = chant = {stage: chantStage(rig), cues: [], lock: null};
+  let n = 0, next = null, over = null;
+  getParts();
+  $('show').hidden = false; $('show').dataset.beat = ''; $('round').textContent = 'Get ready'; document.body.style.overflow = 'hidden';
+  $('show-stop').focus({preventScroll: true}); $('stop').disabled = false;
+  navigator.wakeLock?.request('screen').then(l => chant === c ? c.lock = l : l.release()).catch(() => {});
+  c.tick = setInterval(() => {
+    if (ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    next ??= now + .25;
+    while (over === null && next < now + .5) {
+      if (n < rounds.length || opt.len === 'loop') {
+        // Nonstop builds up once, then stays at a pace people can keep.
+        const r = n < rounds.length ? rounds[n] : opt.speed === 'steady' ? rounds[0] : BUILD[7];
+        chantRound(c.stage, next, r, opt.voices);
+        const label = opt.len === 'loop' ? `Round ${n + 1}` : `Round ${n + 1} of ${rounds.length}`;
+        c.cues.push([next, 'd1', label], [next + r[1], 'd2'], [next + r[2], 'skol']);
+        next += r[0]; n++;
+      } else {
+        c.stage.drum(next, 1); c.stage.drum(next + .26, 1);
+        c.cues.push([next, 'd1', 'Finish!'], [next + .26, 'd2'], [next + .7, 'skol']);
+        const at = next + .7; over = at + .8;
+        if (opt.fin !== 'none' && opt.voices) { c.stage.sound('cheer', at - .1, opt.fin === 'horn' ? .35 : .9); over = at + 4.9; }
+        if (opt.fin === 'horn') { const v = blow(rig, 'td', at); v.end(at + TAP); live.push(v); over = Math.max(over, at + 2.8); }
+      }
+    }
+    while (c.cues.length && c.cues[0][0] <= now) { const [, beat, label] = c.cues.shift(); $('show').dataset.beat = beat; if (label) $('round').textContent = label; }
+    if (over !== null && now > over) stopAll();
+  }, 25);
+}
+$('skol').addEventListener('click', startChant);
+$('show-stop').addEventListener('click', () => stopAll());
+addEventListener('keydown', e => { if (e.key === 'Escape' && chant) stopAll(); });
+for (const name of ['speed', 'len', 'voices', 'fin']) {
+  try { const el = $(`${name}-${localStorage.getItem('horn-' + name)}`); if (el) el.checked = true; } catch {}
+  document.querySelectorAll(`[name=${name}]`).forEach(r => r.addEventListener('change', () => { try { localStorage.setItem('horn-' + name, r.value); } catch {} }));
+}
+addEventListener('load', () => setTimeout(getParts, 600)); // make the crowd ahead of time so the button answers at once
+
 const play = name => { stopAll(); const t = wake(); schedule(PLAYS[name], t); };
 
 for (const kind of ['war', 'td']) {
@@ -267,6 +460,28 @@ $('install-go').addEventListener('click', async () => {
     : 'Open your browser menu, then tap Add to Home screen or Install app.';
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); else update(); });
+
+// ---- Automatic updates: checks when the app opens or comes back, and never interrupts a horn ----
+const VERSION = document.querySelector('meta[name=version]').content;
+const toast = msg => { $('toast').textContent = msg; $('toast').hidden = false; setTimeout(() => { $('toast').hidden = true; }, 3500); };
+async function update() {
+  try {
+    const res = await fetch('./?check=' + Date.now(), {cache: 'no-store'});
+    if (!res.ok) return;
+    const found = /name="version" content="([^"]+)"/.exec(await res.text())?.[1];
+    if (!found || found === VERSION || !$('stop').disabled || sessionStorage.getItem('horn-tried') === found) return;
+    sessionStorage.setItem('horn-tried', found); // one try per version, so it can never loop
+    location.reload();
+  } catch {} // no internet: keep using the saved copy
+}
+try {
+  const last = localStorage.getItem('horn-version');
+  if (last && last !== VERSION) toast('Updated to the newest version');
+  localStorage.setItem('horn-version', VERSION);
+} catch {}
+addEventListener('load', update);
+addEventListener('online', update);
+setInterval(() => { if (!document.hidden) update(); }, 15 * 60 * 1000);
 }
 </script></body></html>
