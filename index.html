@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Sound the horn</title>
 <meta name="claude:search" content="A loud game day horn soundboard for football fans. Two giant buttons blow a deep Viking-style war horn and a rising, swelling touchdown horn; tap for a blast or hold to keep it blowing. Purple and gold, with quick buttons for kickoff, touchdown, field goal and win, plus a loudness setting.">
-<meta name="version" content="2026-12-27.025941">
+<meta name="version" content="2026-12-27.035741">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e0c3a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -95,7 +95,9 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0}
 // ---- Sound engine: every horn is generated here, no recordings ----
 const LEVELS = {1:[.8,.55], 2:[1.2,.8], 3:[1.9,.93]}; // [war drive, war output]
 const CLEAN = {1:.6, 2:.95, 3:.97}; // touchdown horn output
-const PUSH = {1:.12, 2:.12, 3:.5}; // touchdown horn grit: more sounds louder, less is closer to the clip
+// On Loudest, bring up the overtones the horn already has and lift the dips between swells, so small speakers carry it.
+const CARRY = {1:{over:[1,1,1,1,1], dip:1}, 2:{over:[1,1,1,1,1], dip:1}, 3:{over:[1,3,4,5,5], dip:.6}};
+const PUSH = {1:.12, 2:.12, 3:.8}; // touchdown horn grit: more sounds louder, less is closer to the clip
 
 function makeRig(ctx, level) {
   const input = ctx.createGain(), drive = ctx.createGain(), shape = ctx.createWaveShaper(),
@@ -168,12 +170,13 @@ const SHAPE = [
 const LOOP = [54, 72]; // two swell peaks: holding the button repeats the stretch between them
 function blowTd(rig, t) {
   const {ctx} = rig, env = ctx.createGain(), push = ctx.createGain(), grit = ctx.createWaveShaper(), out = ctx.createGain(),
-        cut = ctx.createGain(), g = PUSH[rig.level], src = [], tones = [], fades = [];
+        cut = ctx.createGain(), g = PUSH[rig.level], carry = CARRY[rig.level], src = [], tones = [], fades = [];
   push.gain.value = g; grit.curve = rig.curve; grit.oversample = '4x'; out.gain.value = .97 / Math.tanh(3 * g);
   env.connect(push); push.connect(grit); grit.connect(out); out.connect(cut); cut.connect(rig.clean);
   fades.push(env.gain);
   const when = i => t + (i + 1) * .02, [from, to] = LOOP;
-  SHAPE.forEach((row, n) => {
+  SHAPE.forEach((raw, n) => {
+    const row = raw.map((v, i) => v * (i < 11 ? 1 : carry.over[n]) * (SHAPE[0][i] ? (SHAPE[0][i] / 1000) ** (carry.dip - 1) : 1));
     const k = n + 1, o = ctx.createOscillator(), a = ctx.createGain(), f = o.frequency, hz = v => v * k * DEEP;
     f.setValueAtTime(hz(244), t); f.setValueAtTime(hz(244), t + .17);
     f.exponentialRampToValueAtTime(hz(396), t + .26); f.linearRampToValueAtTime(hz(390.5), t + .36);
